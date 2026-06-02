@@ -1,0 +1,5 @@
+Classify the sentiment of the review.
+
+Review: {Text}
+
+Answer with one word: positive, negative, or neutral.

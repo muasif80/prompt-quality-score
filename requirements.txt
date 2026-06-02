@@ -1,0 +1,4 @@
+# Core (heuristic judge + second/free judge): no dependencies, pure stdlib.
+# API judge (optional): uncomment to enable Azure OpenAI / OpenAI grading.
+openai>=1.40
+python-dotenv>=1.0

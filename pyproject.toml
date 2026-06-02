@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-quality-score"
+version = "1.0.0"
+description = "Multi-judge static quality scoring for libraries of LLM prompt templates, with inter-judge agreement as a per-prompt confidence signal."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Asif", email = "muasif80@gmail.com" }]
+keywords = ["llm", "prompt-engineering", "evaluation", "llm-as-judge", "prompt-quality", "ai", "openai", "azure-openai"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Intended Audience :: Developers",
+]
+dependencies = []
+
+[project.optional-dependencies]
+# The API judge needs an OpenAI-compatible SDK + (optionally) dotenv for .env loading.
+# The heuristic judge and the second (free) judge work with zero dependencies.
+openai = ["openai>=1.40", "python-dotenv>=1.0"]
+
+[project.urls]
+Homepage = "https://github.com/muasif80/prompt-quality-score"
+Issues = "https://github.com/muasif80/prompt-quality-score/issues"
+
+[project.scripts]
+pqs = "pqs.judge:main"
+
+[tool.setuptools]
+packages = ["pqs"]
+
+[tool.setuptools.package-data]
+pqs = ["rubrics/*.md"]

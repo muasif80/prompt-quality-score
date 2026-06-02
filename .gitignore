@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Secrets
+.env
+*.env
+pqs.namespaces.json
+
+# Generated scoring output (keep your own runs out of the public repo,
+# except the curated example under examples/)
+**/output/llm-scores/cache/
+**/output/analysis/cache/
